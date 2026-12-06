@@ -1,0 +1,20 @@
+import java.util.*;
+import java.net.*;
+class UDPClient{
+ public static void main(String args[]) throws Exception{
+     DatagramSocket s=new DatagramSocket();
+     Scanner sc=new Scanner(System.in);
+     System.out.println("Enter the sentence:");
+     String str=sc.nextLine();
+     byte data[]=str.getBytes();
+     InetAddress ip= InetAddress.getByName("localhost");
+     DatagramPacket p=new DatagramPacket(data,data.length,ip,9876);
+     s.send(p);
+     byte receive[]=new byte[1024];
+     DatagramPacket reply=new DatagramPacket(receive,receive.length);
+     s.receive(reply);
+     String result=new String(reply.getData(),0,reply.getLength());
+     System.out.println("Translated sentence:"+result);
+     s.close();
+}
+}
